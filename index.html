@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Саған арналған жүрек</title>
+<meta name="claude:search" content="Романтикалық сюрприз бет: шарап қызыл фонда жүрек пиксельдерден салынып, соғып тұрады. Батырманы басқанда әріптеп жазылатын махаббат хаты ашылады, соңында пиксельдер «Мен сені сүйемін» деген сөзге айналады. Romantic pixel heart animation, love letter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#ffe6e0;--soft:#e2a3a6;--rose:#f27c8d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);background:#1c040b;font:500 21px/1.55 "Cormorant Garamond",Georgia,serif}
+#glow,#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#glow{background:radial-gradient(ellipse 75% 60% at 50% 42%,#7a1230 0,#4a0a1e 42%,#1c040b 100%)}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;visibility:hidden;opacity:0;transition:opacity .7s,visibility 0s .7s}
+section.on{visibility:visible;opacity:1;transition:opacity .9s .15s}
+.hold{flex:1;width:100%}
+.foot{padding:0 24px max(6vh,32px)}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.08;font-weight:600;margin:0 0 10px;text-wrap:balance}
+p{margin:0}
+.foot p{color:var(--soft);font-style:italic}
+.late{opacity:0;transform:translateY(14px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.show .late{opacity:1;transform:none;pointer-events:auto}
+.show .late:nth-child(2){transition-delay:.25s}.show .late:nth-child(3){transition-delay:.5s}
+button{font:600 21px/1 "Cormorant Garamond",Georgia,serif;color:#3a0716;background:#ffd9d3;border:0;min-height:54px;padding:0 34px 3px;margin-top:24px;cursor:pointer;
+ clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+button:hover{background:#fff1ed}
+button:focus-visible{background:#fff;text-decoration:underline;text-underline-offset:5px}
+#letter{overflow-y:auto;display:block}
+#letter .in{max-width:620px;margin:auto;padding:0 26px 64px}
+#seal{height:clamp(150px,24vh,220px)}
+#text{text-align:left;font-size:clamp(21px,2.9vw,25px);line-height:1.5}
+#text p{margin-bottom:.85em}
+#text p:first-child{font-size:1.65em;font-weight:600;line-height:1.1}
+#text p:last-child{font-style:italic;color:var(--soft);text-align:right;margin-bottom:0}
+#text b{font-weight:inherit;white-space:nowrap}
+#text i{font-style:inherit;opacity:0;animation:ink .5s forwards}
+#text.all i{animation:none;opacity:1}
+@keyframes ink{0%{opacity:0;color:var(--rose)}60%{opacity:1;color:var(--rose)}100%{opacity:1}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){#text i{animation:none;opacity:1}.late,section{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<section id="heart" class="on">
+  <div class="hold"></div>
+  <div class="foot">
+    <h1 class="late">Бұл жүрек сенікі</h1>
+    <p class="late">Жүрекке тиіп көрші</p>
+    <button class="late" id="open">Хатты ашу</button>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="in">
+    <div id="seal"></div>
+    <div id="text"></div>
+    <button class="late" id="more">Тағы бір сөзім бар</button>
+  </div>
+</section>
+
+<section id="final">
+  <h1 class="sr">Мен сені сүйемін</h1>
+  <div class="hold"></div>
+  <div class="foot"><button class="late" id="again">Басынан көру</button></div>
+</section>
+
+<script>
+{
+/* ===== ХАТ МӘТІНІ: осы жерден өзгертіңіз. Әр жол — бөлек абзац. ===== */
+const LETTER = [
+  'Жаным,',
+  'Бұл жүректі мен саған пиксельдеп жинадым. Әр түйірі сені ойлаған бір сәтім еді. Санап көріп едім, ондай сәттердің шегі жоқ екен.',
+  'Сен күлгенде айналам жарық болып кетеді. Сенімен өткен ең қарапайым күннің өзі маған мерекедей.',
+  'Мінсіз сөз таба алмаспын. Бірақ бір нәрсені анық білемін: қайда жүрсем де, жүрегім саған қарай соғады.',
+  'Қасымда болғаның үшін рақмет.',
+  'Сені сүйетін адамың'
+];
+const FINAL_WIDE = ['Мен сені', 'сүйемін'], FINAL_NARROW = ['Мен', 'сені', 'сүйемін'];
+/* ==================================================================== */
+
+const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PAL = ['#4a0a1c','#6b0f27','#8f1733','#b32442','#d23c56','#ea6174','#f78f98','#ffbdb9','#ffe9e2'];
+const R = Math.random, clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+let W, H, mode = 'heart', now = 0, introEnd = 0, C = {x:0,y:0,r:1}, mx = -999, my = -999, P = [], sparks = [], embers = [];
+
+/* Жүректің торы */
+const N = 43, cells = [];
+const inside = (i,j) => { const x = (i-(N-1)/2)/(N/2)*1.16, y = 1.26-j/(N/2)*1.16, a = x*x+y*y-1; return a*a*a - x*x*y*y*y <= 0; };
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (inside(i,j)) {
+  const x = (i-(N-1)/2)/(N/2), y = j/(N/2)-1;
+  const edge = !(inside(i-1,j) && inside(i+1,j) && inside(i,j-1) && inside(i,j+1));
+  const spot = Math.exp(-(((x+.46)**2)/.035 + ((y+.55)**2)/.022));
+  const spot2 = Math.exp(-(((x-.42)**2)/.03 + ((y+.6)**2)/.012));
+  let t = .5 - x*.2 - y*.3 + spot*.5 + spot2*.2 - (edge ? .16 : 0);
+  t += (BAYER[(j%4)*4 + i%4]/16 - .5)*.1;
+  cells.push({x:i-(N-1)/2, y:j-N*.45, t, edge, a:Math.abs(Math.atan2(x, y+.05))/Math.PI, d:Math.hypot(x,y), up:(1-y)/2});
+}
+
+function heartIn(el, k) {
+  const r = el.getBoundingClientRect(), s = Math.min(r.width*.84, r.height*k, 620)/N;
+  C = {x:r.left+r.width/2, y:r.top+r.height/2+(el.scrollTop||0), r:N*s/2};
+  return cells.map(c => ({x:C.x+c.x*s, y:C.y+c.y*s, s, t:c.t, d:c.d, c}));
+}
+function wordsIn(el) {
+  const lines = W < 640 ? FINAL_NARROW : FINAL_WIDE, r = el.getBoundingClientRect();
+  const o = document.createElement('canvas'), q = o.getContext('2d', {willReadFrequently:true});
+  const F = 34, L = 31, font = `700 ${F}px "Cormorant Garamond",Georgia,serif`;
+  q.font = font;
+  const w = o.width = Math.ceil(Math.max(...lines.map(l => q.measureText(l).width)))+4, h = o.height = L*lines.length+10;
+  q.font = font; q.textAlign = 'center'; q.textBaseline = 'alphabetic';
+  lines.forEach((l,i) => q.fillText(l, w/2, F*.82 + i*L));
+  const d = q.getImageData(0,0,w,h).data, s = Math.min(r.width*.88/w, r.height*.82/h, 9), out = [];
+  C = {x:r.left+r.width/2, y:r.top+r.height/2, r:w*s/2};
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j*w+i)*4+3] > 105)
+    out.push({x:C.x+(i-w/2)*s, y:C.y+(j-h/2)*s, s, t:.98-j/h*.42+(R()-.5)*.08, d:Math.abs(i/w-.5)*2});
+  return out;
+}
+const targets = () => mode === 'heart' ? heartIn(document.querySelector('#heart .hold'), .84)
+  : mode === 'letter' ? heartIn($('seal'), .62) : wordsIn(document.querySelector('#final .hold'));
+
+const ease = u => u < .5 ? 4*u*u*u : 1 - ((-2*u+2)**3)/2;
+function place(p) {
+  const u = clamp((now-p.t0)/p.dur, 0, 1), e = p.pop ? 1 : ease(u), b = Math.sin(Math.PI*u)*p.bend;
+  const dx = p.q.x-p.fx, dy = p.q.y-p.fy, l = Math.hypot(dx,dy) || 1;
+  p.x = p.fx+dx*e-dy/l*b; p.y = p.fy+dy*e+dx/l*b; p.s = p.fs+(p.q.s-p.fs)*ease(u); p.u = u;
+}
+/* Барлық пиксельді жаңа пішінге ұшыру */
+function morph(jump) {
+  const q = targets();
+  if (!q.length) return;
+  while (P.length < q.length) { const s = P.length ? P[Math.floor(R()*P.length)] : {x:C.x,y:C.y,s:0}; P.push({x:s.x,y:s.y,s:s.s,ox:0,oy:0,vx:0,vy:0}); }
+  const order = P.map((_,i) => i);
+  if (!jump) order.sort(() => R()-.5);
+  order.forEach((k,i) => { const p = P[k]; Object.assign(p, {q:q[i%q.length], fx:p.x, fy:p.y, fs:p.s, pop:false, bend:(R()-.5)*W*.35, t0:jump ? now-1 : now+R()*.55, dur:jump || calm ? .001 : 1.1+R()*.7}); });
+}
+/* Алғашқы салыну: контур, содан кейін ішін толтыру */
+function intro() {
+  const q = targets(); P = [];
+  for (const c of q) {
+    const p = {q:c, ox:0, oy:0, vx:0, vy:0, s:0};
+    if (c.c.edge) Object.assign(p, {pop:true, fx:c.x, fy:c.y, fs:0, bend:0, t0:now+.5+c.c.a*2, dur:.35});
+    else Object.assign(p, {fx:C.x+(R()-.5)*W, fy:H+20+R()*H*.3, fs:c.s*.6, bend:(R()-.5)*W*.3, t0:now+1.9+c.c.up*2+R()*.5, dur:1.1+R()*.5});
+    if (calm) p.t0 = now-9;
+    p.x = p.fx; p.y = p.fy;
+    P.push(p);
+  }
+  introEnd = now + (calm ? 0 : 5.6); $('heart').classList.remove('show');
+}
+function show(m) {
+  mode = m; mx = -999;
+  for (const s of document.querySelectorAll('section')) s.classList.toggle('on', s.id === m), s.classList.remove('show');
+}
+
+/* Соғу ырғағы: екі соққы, сосын тыныштық */
+const beat = t => { t = ((t % 1.35)+1.35) % 1.35; return Math.exp(-(((t-.12)/.07)**2)) + .6*Math.exp(-(((t-.38)/.085)**2)); };
+function mini(x, y, s, col) { g.fillStyle = col; ['01010','11111','11111','01110','00100'].forEach((r,j) => [...r].forEach((c,i) => { if (c > 0) g.fillRect(x+(i-2)*s, y+(j-2)*s, s+.3, s+.3); })); }
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(.04, (ts-last)/1000); last = ts; now += dt;
+  g.clearRect(0,0,W,H);
+  for (const e of embers) {
+    e.y -= e.v*dt; if (e.y < -10) { e.y = H+10; e.x = R()*W; }
+    g.globalAlpha = e.a*(.6+.4*Math.sin(now*e.f+e.p)); g.fillStyle = PAL[e.c]; g.fillRect(e.x+Math.sin(now*.4+e.p)*14, e.y, e.s, e.s);
+  }
+  const live = now > introEnd && !calm, off = mode === 'letter' ? $('letter').scrollTop : 0;
+  const amp = mode === 'final' ? .008 : .04, rad = Math.max(46, C.r*.3);
+  for (const p of P) {
+    if (now < p.t0 && p.s === 0) { p.x = p.fx; p.y = p.fy; continue; }
+    place(p);
+    const dx = p.x+p.ox-mx, dy = p.y+p.oy-my, m = Math.hypot(dx,dy);
+    if (m < rad && p.u === 1 && mode !== 'letter') { const f = (1-m/rad)*1500*dt; p.vx += dx/(m||1)*f; p.vy += dy/(m||1)*f; }
+    p.vx = (p.vx-p.ox*70*dt)*(1-6*dt); p.vy = (p.vy-p.oy*70*dt)*(1-6*dt); p.ox += p.vx*dt; p.oy += p.vy*dt;
+    const b = live ? beat(now-introEnd-p.q.d*.16) : 0, k = 1+b*amp;
+    const flash = p.pop && p.u < 1 ? .5 : p.u < 1 ? .18 : 0;
+    const tone = p.q.t + b*.13 + flash + Math.min(.3, Math.hypot(p.ox,p.oy)/90);
+    g.globalAlpha = p.pop ? 1 : clamp(p.u*4+.25,0,1);
+    g.fillStyle = PAL[clamp(Math.round(tone*8),0,8)];
+    const z = Math.max(.8, p.s*.9*(p.u < 1 ? 1 : k));
+    g.fillRect(C.x+(p.x-C.x)*k+p.ox-z/2, C.y+(p.y-C.y)*k+p.oy-z/2-off, z, z);
+  }
+  sparks = sparks.filter(s => (s.l -= dt*.55) > 0);
+  for (const s of sparks) { s.x += s.vx*dt; s.y += s.vy*dt; s.vy -= 30*dt; s.vx *= 1-dt; g.globalAlpha = Math.min(1,s.l*1.6); mini(s.x, s.y, s.s, PAL[s.c]); }
+  g.globalAlpha = 1;
+  if (mode === 'heart' && now > introEnd-.5) $('heart').classList.add('show');
+  requestAnimationFrame(frame);
+}
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0);
+  embers = Array.from({length:clamp(W*H/14000,30,90)|0}, () => ({x:R()*W, y:R()*H, v:calm ? 0 : 6+R()*20, a:.15+R()*.5, s:2+(R()*3|0), c:3+(R()*4|0), f:.6+R()*1.6, p:R()*7}));
+}
+
+/* Хатты әріптеп шығару */
+let timer;
+function write() {
+  const box = $('text'); box.className = ''; box.replaceChildren(); let t = 1.2;
+  for (const line of LETTER) {
+    const p = document.createElement('p'), sr = document.createElement('span'), vis = document.createElement('span');
+    sr.className = 'sr'; sr.textContent = line; vis.setAttribute('aria-hidden','true');
+    line.split(' ').forEach((w,n) => {
+      if (n) vis.append(' ');
+      const b = document.createElement('b');
+      for (const ch of w) { const i = document.createElement('i'); i.textContent = ch; i.style.animationDelay = t.toFixed(3)+'s'; t += /[.,:]/.test(ch) ? .2 : .032; b.append(i); }
+      vis.append(b); t += .03;
+    });
+    p.append(sr, vis); box.append(p); t += .3;
+  }
+  clearTimeout(timer); timer = setTimeout(done, calm ? 0 : t*1000);
+}
+function done() { clearTimeout(timer); $('text').className = 'all'; $('letter').classList.add('show'); }
+
+$('open').onclick = () => { show('letter'); $('letter').scrollTop = 0; morph(); write(); };
+$('more').onclick = () => {
+  const o = $('letter').scrollTop; for (const p of P) p.y -= o;
+  clearTimeout(timer); show('final'); morph(); setTimeout(() => mode === 'final' && $('final').classList.add('show'), calm ? 0 : 2600);
+};
+$('again').onclick = () => { show('heart'); intro(); };
+$('text').onclick = done;
+
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+addEventListener('pointerleave', () => mx = -999);
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') mx = -999; });
+addEventListener('pointerdown', e => {
+  if (e.target.closest('button') || mode === 'letter') return;
+  mx = e.clientX; my = e.clientY;
+  if (!calm) for (let i = 0; i < 9; i++) { const a = R()*6.28, v = 40+R()*130; sparks.push({x:mx, y:my, vx:Math.cos(a)*v, vy:Math.sin(a)*v-50, s:2+(R()*3|0), l:.7+R()*.5, c:4+(R()*4|0)}); }
+});
+addEventListener('resize', () => { size(); if (!P.length) return; introEnd = Math.min(introEnd, now); morph(true); });
+
+size();
+Promise.race([document.fonts.load('700 34px "Cormorant Garamond"', 'Мен сені сүйемін').catch(() => 0), new Promise(r => setTimeout(r, 1500))])
+  .then(() => { intro(); requestAnimationFrame(t => { last = t; frame(t); }); });
+}
+</script>
+</body>
+</html>
